@@ -10,19 +10,19 @@ const ageGroups = [
   {
     age: 'U-10',
     phase: 'Foundation Phase',
-    img: '/images/academy-training.jpg',
+    img: '/images1/Training%20section/Training%20section1.jpeg',
     desc: 'Focus on fun, ball mastery, and basic movement skills. Building a lifelong love for the game.',
   },
   {
     age: 'U-14',
     phase: 'Development Phase',
-    img: '/images/academy-tactical.jpg',
+    img: '/images1/Training%20section/Training%20section2.jpeg',
     desc: 'Tactical understanding, position-specific skills, and competitive match experience.',
   },
   {
     age: 'U-16',
     phase: 'Performance Phase',
-    img: '/images/gallery-female-player.jpg',
+    img: '/images1/Training%20section/Training%20section1.jpeg',
     desc: 'High-intensity training, competitive league football, and preparation for senior football.',
   },
 ];
@@ -50,7 +50,7 @@ export default function Academy() {
     <div className="pt-20">
       {/* Hero */}
       <section className="relative h-[70vh] flex items-center justify-center overflow-hidden">
-        <img src="/images/academy-training.jpg" alt="Academy" className="absolute inset-0 w-full h-full object-cover" />
+        <img src="/images1/Training%20section/Training%20section2.jpeg" alt="Majesty FC training session" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/50" />
         <h1 className="relative z-10 font-serif font-black italic text-white text-5xl md:text-7xl lg:text-[96px] leading-[0.95] tracking-[-2px] text-center px-6">
           The Academy

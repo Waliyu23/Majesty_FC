@@ -39,11 +39,7 @@ export default function Navbar() {
         }`}
       >
         <Link to="/" className="flex items-center gap-3">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="24" r="22" stroke="#FFED00" strokeWidth="2" />
-            <path d="M24 8L28 20H40L30 28L34 40L24 32L14 40L18 28L8 20H20L24 8Z" fill="#FFED00" />
-            <text x="24" y="46" textAnchor="middle" fill="#FFFFFF" fontSize="6" fontFamily="Inter" fontWeight="700">MFC</text>
-          </svg>
+          <img src="/images1/team%20logo/logo.jpeg" alt="Majesty FC crest" className="w-12 h-12 object-contain" />
           <span className="font-serif font-bold text-white text-lg hidden md:block">Majesty FC</span>
         </Link>
 

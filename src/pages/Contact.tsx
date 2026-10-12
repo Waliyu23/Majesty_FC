@@ -19,15 +19,23 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({ name: '', email: '', phone: '', subject: 'General Enquiry', message: '' });
+    const message = [
+      'Majesty FC enquiry',
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone || 'Not provided'}`,
+      `Subject: ${formData.subject}`,
+      `Message: ${formData.message}`,
+    ].join('\n');
+    const whatsappUrl = `https://wa.me/233243593827?text=${encodeURIComponent(message)}`;
+    window.location.assign(whatsappUrl);
   };
 
   return (
     <div className="pt-20">
       {/* Hero */}
       <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
-        <img src="/images/contact-aerial-park.jpg" alt="Contact" className="absolute inset-0 w-full h-full object-cover" />
+        <img src="/images1/Training%20section/Training%20section1.jpeg" alt="Majesty FC training session" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/50" />
         <h1 className="relative z-10 font-serif font-black italic text-white text-5xl md:text-7xl lg:text-[96px] leading-[0.95] tracking-[-2px] text-center px-6">
           Contact
@@ -60,7 +68,11 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-sans font-semibold text-white text-sm uppercase tracking-wide mb-1">Phone</h4>
-                  <p className="font-sans text-brand-mediumgray text-base">+233 24 000 0000</p>
+                  <div className="font-sans text-brand-mediumgray text-base space-y-1">
+                    <p><a href="https://wa.me/233243593827" className="hover:text-brand-yellow">024 359 3827 (WhatsApp)</a></p>
+                    <p><a href="tel:0549050612" className="hover:text-brand-yellow">054 905 0612</a></p>
+                    <p><a href="tel:0541113037" className="hover:text-brand-yellow">054 111 3037</a></p>
+                  </div>
                 </div>
               </div>
               <div className="animate-in flex items-start gap-4">
@@ -69,14 +81,20 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-sans font-semibold text-white text-sm uppercase tracking-wide mb-1">Email</h4>
-                  <p className="font-sans text-brand-mediumgray text-base">info@majestyfc.com</p>
+                  <a href="mailto:abrantepalazio@gmail.com" className="font-sans text-brand-mediumgray text-base hover:text-brand-yellow">abrantepalazio@gmail.com</a>
                 </div>
               </div>
             </div>
 
-            {/* Map Placeholder */}
-            <div className="animate-in mt-10 border-2 border-brand-yellow aspect-video flex items-center justify-center">
-              <span className="font-sans text-brand-yellow text-sm uppercase tracking-wide">Map View</span>
+            <div className="animate-in mt-10 border-2 border-brand-yellow aspect-video overflow-hidden">
+              <iframe
+                title="Map to Otaakrom, Atwima Mponua District"
+                src="https://maps.google.com/maps?q=Otaakrom%2C%20Atwima%20Mponua%20District%2C%20Ashanti%20Region%2C%20Ghana&output=embed"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
 
@@ -162,11 +180,11 @@ export default function Contact() {
             We hold open trials throughout the year. Contact our Academy Director for the next available session.
           </p>
           <a
-            href="mailto:academy@majestyfc.com"
+            href="https://wa.me/233243593827?text=Hello%20Majesty%20FC%2C%20I%20am%20interested%20in%20trials."
             className="animate-in inline-flex items-center gap-2 bg-black text-brand-yellow font-sans font-semibold text-sm uppercase tracking-[1px] px-10 py-4 hover:bg-white hover:text-black transition-all duration-300"
           >
-            <Mail size={16} />
-            Email Academy Director
+            <Phone size={16} />
+            Message Us on WhatsApp
           </a>
         </div>
       </section>

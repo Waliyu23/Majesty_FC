@@ -23,8 +23,8 @@ export default function About() {
       {/* Hero */}
       <section className="relative h-[70vh] flex items-center justify-center overflow-hidden">
         <img
-          src="/images/otaakrom-community.jpg"
-          alt="Otaakrom community"
+          src="/images1/exmas%20gala%20competition/team.jpeg"
+          alt="Majesty FC team"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/50" />
@@ -38,8 +38,8 @@ export default function About() {
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="animate-in">
             <img
-              src="/images/founders-meeting.jpg"
-              alt="Club founders"
+              src="/images1/exmas%20gala%20competition/first-11.jpeg"
+              alt="Majesty FC players"
               className="w-full h-[400px] lg:h-[500px] object-cover"
             />
           </div>
@@ -89,8 +89,8 @@ export default function About() {
       {/* Community Roots */}
       <section ref={section3Ref} className="relative h-[60vh] overflow-hidden">
         <img
-          src="/images/community-match.jpg"
-          alt="Community match"
+          src="/images1/Training%20section/Training%20section2.jpeg"
+          alt="Majesty FC training session"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/40" />

@@ -1,31 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { X, Play } from 'lucide-react';
+import { X } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const galleryImages = [
-  { src: '/images/match-action-1.jpg', category: 'Matches', title: 'Match Action' },
-  { src: '/images/training-golden-hour.jpg', category: 'Training', title: 'Golden Hour Training' },
-  { src: '/images/trophy-celebration.jpg', category: 'Trophies', title: 'Trophy Celebration' },
-  { src: '/images/community-match.jpg', category: 'Events', title: 'Community Match Day' },
-  { src: '/images/gallery-huddle.jpg', category: 'Matches', title: 'Pre-Match Huddle' },
-  { src: '/images/gallery-training-1.jpg', category: 'Training', title: 'Morning Stretching' },
-  { src: '/images/academy-training.jpg', category: 'Training', title: 'Youth Academy' },
-  { src: '/images/gallery-boots.jpg', category: 'Behind the Scenes', title: 'The Tools' },
-  { src: '/images/match-action-2.jpg', category: 'Matches', title: 'Aerial Battle' },
-  { src: '/images/gallery-female-player.jpg', category: 'Matches', title: 'Youth Match' },
-  { src: '/images/match-action-3.jpg', category: 'Matches', title: 'Goal Celebration' },
-  { src: '/images/founders-meeting.jpg', category: 'Behind the Scenes', title: 'Founders Meeting' },
+  { src: '/images1/exmas%20gala%20competition/first-11.jpeg', category: 'Team', title: 'Majesty FC First Eleven' },
+  { src: '/images1/exmas%20gala%20competition/team.jpeg', category: 'Team', title: 'Majesty FC Team' },
+  { src: '/images1/Training%20section/Training%20section1.jpeg', category: 'Training', title: 'Training Session' },
+  { src: '/images1/Training%20section/Training%20section2.jpeg', category: 'Training', title: 'Team Training' },
+  { src: '/images1/players/HAKEEM%20MUSAH.jpeg', category: 'Players', title: 'Hakeem Musah' },
+  { src: '/images1/players/SERGIO%20GODSWAY%20DESTINY.jpeg', category: 'Players', title: 'Sergio Godsway Destiny' },
+  { src: '/images1/players/FRIMPONG%20DAVID.jpeg', category: 'Players', title: 'Frimpong David' },
+  { src: '/images1/Heads/IBRAHIM%20SAMED.jpeg', category: 'Leadership', title: 'Ibrahim Samed, Head Coach' },
+  { src: '/images1/Heads/RICHARD%20APPIAGYEI%20SARFO.jpeg', category: 'Leadership', title: 'Richard Appiagyei Sarfo, Manager' },
+  { src: '/images1/Heads/ARAFAT%20ISSAH.jpeg', category: 'Leadership', title: 'Arafat Issah, Chief Executive Officer' },
 ];
 
-const videos = [
-  { thumb: '/images/hero-pitch-aerial.jpg', title: 'Season 2024 Highlights', duration: '5:24' },
-  { thumb: '/images/training-golden-hour.jpg', title: 'Training Montage', duration: '3:12' },
-];
-
-const categories = ['All', 'Training', 'Matches', 'Trophies', 'Events', 'Behind the Scenes'];
+const categories = ['All', 'Team', 'Training', 'Players', 'Leadership'];
 
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -47,7 +40,7 @@ export default function Gallery() {
     <div className="pt-20">
       {/* Hero */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-        <img src="/images/match-action-2.jpg" alt="Gallery hero" className="absolute inset-0 w-full h-full object-cover" />
+        <img src="/images1/exmas%20gala%20competition/team.jpeg" alt="Majesty FC team" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/50" />
         <h1 className="relative z-10 font-serif font-black italic text-white text-5xl md:text-7xl lg:text-[96px] leading-[0.95] tracking-[-2px] text-center px-6">
           Gallery
@@ -111,26 +104,13 @@ export default function Gallery() {
             Video Highlights
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {videos.map((video, i) => (
-              <div key={i} className="group cursor-pointer">
-                <div className="relative overflow-hidden mb-4">
-                  <img
-                    src={video.thumb}
-                    alt={video.title}
-                    className="w-full aspect-video object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-brand-yellow flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Play size={24} className="text-black ml-1" fill="black" />
-                    </div>
-                  </div>
-                  <span className="absolute bottom-4 right-4 bg-black text-brand-yellow font-sans font-semibold text-xs px-2 py-1">
-                    {video.duration}
-                  </span>
-                </div>
-                <h3 className="font-serif font-bold text-black text-xl md:text-2xl">{video.title}</h3>
-              </div>
-            ))}
+            <div>
+              <video controls preload="metadata" poster="/images1/exmas%20gala%20competition/team.jpeg" className="w-full aspect-video object-cover">
+                <source src="/images1/exmas%20gala%20competition/WARM-UP.mp4" type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
+              <h3 className="font-serif font-bold text-black text-xl md:text-2xl mt-4">Majesty FC Warm-up</h3>
+            </div>
           </div>
         </div>
       </section>
@@ -144,7 +124,7 @@ export default function Gallery() {
           <button className="absolute top-6 right-6 text-white hover:text-brand-yellow transition-colors">
             <X size={32} />
           </button>
-          <img src={lightbox} alt="Gallery" className="max-w-full max-h-[90vh] object-contain" />
+          <img src={lightbox} alt="Majesty FC gallery photo" className="max-w-full max-h-[90vh] object-contain" />
         </div>
       )}
     </div>

@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const heroImages = [
-  '/images/hero-1.jpeg',
-  '/images/academy-tactical.jpg',
-  '/images/hero-pitch-aerial.jpg',
+  '/images1/exmas%20gala%20competition/first-11.jpeg',
+  '/images1/Training%20section/Training%20section1.jpeg',
+  '/images1/exmas%20gala%20competition/team.jpeg',
 ];
 
 function HeroCarousel() {
@@ -161,8 +161,8 @@ function AboutPreview() {
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="relative about-img">
           <img
-            src="/images/training-golden-hour.jpg"
-            alt="Training at golden hour"
+            src="/images1/Training%20section/Training%20section1.jpeg"
+            alt="Majesty FC training session"
             className="w-full h-[500px] lg:h-[600px] object-cover"
           />
           <div className="absolute right-0 top-0 bottom-0 w-1 bg-brand-yellow" />
@@ -240,11 +240,11 @@ function CoreValues() {
 }
 
 const playerCards = [
-  { name: 'Kwame Asante', role: 'Captain', img: '/images/player-portrait-1.jpg' },
-  { name: 'Yaw Mensah', role: 'Striker', img: '/images/player-portrait-2.jpg' },
-  { name: 'Kofi Boateng', role: 'Midfielder', img: '/images/player-portrait-3.jpg' },
-  { name: 'Emmanuel Osei', role: 'Defender', img: '/images/player-portrait-4.jpg' },
-  { name: 'Daniel Owusu', role: 'Winger', img: '/images/player-portrait-5.jpg' },
+  { name: 'HAKEEM MUSAH', role: 'Winger', img: '/images1/players/HAKEEM%20MUSAH.jpeg' },
+  { name: 'SERGIO GODSWAY DESTINY', role: 'Striker', img: '/images1/players/SERGIO%20GODSWAY%20DESTINY.jpeg' },
+  { name: 'FRIMPONG DAVID', role: 'Mid-fielder', img: '/images1/players/FRIMPONG%20DAVID.jpeg' },
+  { name: 'AKAKPO SYLVESTER GBUNKPI', role: 'Goalkeeper', img: '/images1/players/AKAKPO%20SYLVESTER.jpeg' },
+  { name: 'NANA ASARE', role: 'Left back', img: '/images1/players/NANA%20ASARE.jpeg' },
 ];
 
 function TeamPreview() {
@@ -272,7 +272,7 @@ function TeamPreview() {
             Talent & Leadership
           </h2>
           <p className="font-sans text-white text-base md:text-lg leading-relaxed mb-8">
-            From our First Team warriors to our Youth Academy prospects and dedicated Coaching Staff — meet the people driving Majesty FC forward.
+            Meet the players and leadership driving Majesty FC forward.
           </p>
           <Link
             to="/team"
@@ -311,63 +311,14 @@ function TeamPreview() {
   );
 }
 
-const fixtures = [
-  { comp: 'GPL 2024', home: 'Majesty FC', away: 'Unity Stars', date: 'Sat, 15 Jun', venue: 'Otaakrom Community Park' },
-  { comp: 'GPL 2024', home: 'Rising Sun', away: 'Majesty FC', date: 'Sat, 22 Jun', venue: 'Kumasi Sports Stadium' },
-  { comp: 'FA Cup', home: 'Majesty FC', away: 'Golden Eagles', date: 'Wed, 26 Jun', venue: 'Otaakrom Community Park' },
-];
-
 function FixturesPreview() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const cards = el.querySelectorAll('.fixture-card');
-    gsap.fromTo(cards, { rotateX: 15, y: 40, opacity: 0 }, { rotateX: 0, y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 80%' } });
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="bg-black section-padding"
-      style={{ backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 11px)' }}
-    >
-      <div className="max-w-[1400px] mx-auto">
-        <h2 className="font-serif font-bold text-white text-4xl md:text-6xl lg:text-[72px] leading-[1] tracking-[-1.5px] text-center mb-16">
-          Next Matches
+    <section className="bg-black section-padding">
+      <div className="max-w-[1400px] mx-auto text-center">
+        <h2 className="font-serif font-bold text-white text-4xl md:text-6xl lg:text-[72px] leading-[1] tracking-[-1.5px] mb-6">
+          Fixtures
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {fixtures.map((match, i) => (
-            <div
-              key={i}
-              className="fixture-card bg-brand-darkgray p-6 relative group overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 h-[2px] bg-brand-yellow w-0 group-hover:w-full transition-all duration-500 ease-out" />
-              <span className="inline-block bg-brand-yellow text-black font-sans font-semibold text-[11px] uppercase px-3 py-1 mb-6">
-                {match.comp}
-              </span>
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-sans font-bold text-white text-lg">{match.home}</span>
-                <span className="font-serif italic text-brand-yellow text-2xl md:text-3xl mx-2">VS</span>
-                <span className="font-sans font-bold text-white text-lg text-right">{match.away}</span>
-              </div>
-              <p className="font-sans text-brand-mediumgray text-sm">
-                {match.date} — {match.venue}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="text-center mt-10">
-          <Link
-            to="/fixtures"
-            className="inline-flex items-center gap-2 font-sans font-medium text-sm uppercase text-brand-yellow hover:text-white transition-colors duration-200 group"
-          >
-            View All Fixtures
-            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
-          </Link>
-        </div>
+        <p className="font-sans font-medium text-brand-yellow text-lg uppercase tracking-[2px]">Coming Soon</p>
       </div>
     </section>
   );
@@ -388,7 +339,7 @@ function AcademyPreview() {
     <section ref={sectionRef} className="relative section-padding overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src="/images/academy-training.jpg"
+          src="/images1/Training%20section/Training%20section2.jpeg"
           alt="Academy training"
           className="w-full h-full object-cover"
           style={{ animation: 'kenburns 20s ease-in-out infinite alternate' }}
@@ -423,65 +374,14 @@ function AcademyPreview() {
   );
 }
 
-const newsItems = [
-  { img: '/images/news-transfer.jpg', category: 'Transfer', date: '12 June 2024', title: 'Majesty FC Signs Promising Young Striker from Local Academy', excerpt: 'The club has secured the signature of 17-year-old forward Daniel Owusu...' },
-  { img: '/images/match-action-1.jpg', category: 'Match Report', date: '10 June 2024', title: 'Majesty FC Secures Dramatic 2-1 Victory Over Unity Stars', excerpt: 'A last-minute goal from captain Kwame Asante sealed the three points...' },
-  { img: '/images/academy-tactical.jpg', category: 'Academy', date: '8 June 2024', title: 'Youth Academy Opens Registration for 2024/25 Season', excerpt: 'Registration is now open for aspiring footballers aged 8 to 16...' },
-];
-
 function NewsPreview() {
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = gridRef.current;
-    if (!el) return;
-
-    const cards = el.querySelectorAll('.news-card');
-    gsap.fromTo(cards, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 80%' } });
-  }, []);
-
   return (
     <section className="bg-black section-padding">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="flex items-center justify-between mb-12">
-          <h2 className="font-serif font-bold text-white text-4xl md:text-6xl lg:text-[72px] leading-[1] tracking-[-1.5px]">
-            Club News
-          </h2>
-          <Link
-            to="/news"
-            className="hidden md:inline-flex items-center gap-2 font-sans font-medium text-sm uppercase text-brand-yellow hover:text-white transition-colors duration-200 group"
-          >
-            View All News
-            <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
-          </Link>
-        </div>
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {newsItems.map((item, i) => (
-            <Link
-              key={i}
-              to="/news"
-              className="news-card group block"
-            >
-              <div className="relative overflow-hidden mb-4">
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full aspect-video object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-                <span className="absolute top-4 left-4 bg-brand-yellow text-black font-sans font-semibold text-[11px] uppercase px-3 py-1">
-                  {item.category}
-                </span>
-              </div>
-              <span className="font-sans text-brand-mediumgray text-xs block mb-2">{item.date}</span>
-              <h3 className="font-serif font-bold text-white text-xl md:text-2xl leading-tight mb-3 group-hover:text-brand-yellow transition-colors duration-300 line-clamp-2">
-                {item.title}
-              </h3>
-              <p className="font-sans text-brand-mediumgray text-sm leading-relaxed line-clamp-3">
-                {item.excerpt}
-              </p>
-            </Link>
-          ))}
-        </div>
+      <div className="max-w-[1400px] mx-auto text-center">
+        <h2 className="font-serif font-bold text-white text-4xl md:text-6xl lg:text-[72px] leading-[1] tracking-[-1.5px] mb-6">
+          Club News
+        </h2>
+        <p className="font-sans font-medium text-brand-yellow text-lg uppercase tracking-[2px]">Coming Soon</p>
       </div>
     </section>
   );
